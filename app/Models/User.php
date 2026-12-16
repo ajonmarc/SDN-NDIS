@@ -79,4 +79,9 @@ class User extends Authenticatable implements PasskeyUser
     {
         return $this->hasMany(AccessLog::class, 'user_id');
     }
+
+    public function evacuationRequests(): HasMany
+    {
+        return $this->hasMany(EvacuationRequest::class, 'user_id');
+    }
 }

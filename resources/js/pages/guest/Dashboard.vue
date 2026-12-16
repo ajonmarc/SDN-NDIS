@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { Info, MapPin, Megaphone } from '@lucide/vue';
+import { ClipboardList, Info, MapPin, Megaphone } from '@lucide/vue';
 import Heading from '@/components/Heading.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -150,12 +150,21 @@ defineOptions({
                 description="Public overview of Surigao del Norte natural disaster alerts and evacuation center availability"
             />
 
-            <Button as-child>
-                <Link href="/guest/map">
-                    <MapPin class="mr-2 h-4 w-4" />
-                    Open Disaster &amp; Evacuation Map
-                </Link>
-            </Button>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <Button as-child variant="outline">
+                    <Link href="/guest/evacuation-requests">
+                        <ClipboardList class="mr-2 h-4 w-4" />
+                        Request Evacuation Shelter
+                    </Link>
+                </Button>
+
+                <Button as-child>
+                    <Link href="/guest/map">
+                        <MapPin class="mr-2 h-4 w-4" />
+                        Open Disaster &amp; Evacuation Map
+                    </Link>
+                </Button>
+            </div>
         </div>
 
         <!-- ==========================================================

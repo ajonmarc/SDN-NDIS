@@ -45,6 +45,7 @@ interface EvacuationCenter {
     current_occupancy: number;
     occupancy_display: string;
     status: string;
+    paid_rate: number;
     created_by_name: string;
 }
 

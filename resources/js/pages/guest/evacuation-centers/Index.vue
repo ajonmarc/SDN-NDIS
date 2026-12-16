@@ -2,7 +2,9 @@
 import { Head, Link } from '@inertiajs/vue3';
 import {
     Building2,
+    ClipboardList,
     Compass,
+    HandCoins,
     Info,
     MapPin,
     RotateCcw,
@@ -56,6 +58,7 @@ interface EvacuationCenterItem {
     current_occupancy: number;
     available_slots: number;
     status: string;
+    paid_rate: number;
 }
 
 const props = withDefaults(
@@ -317,17 +320,38 @@ defineOptions({
                                 <span>{{ center.available_slots.toLocaleString() }} slots available</span>
                             </div>
                         </div>
+
+                        <div class="flex items-center justify-between rounded-md border bg-card px-3 py-2 text-xs">
+                            <span class="flex items-center gap-1.5 text-muted-foreground">
+                                <HandCoins class="h-3.5 w-3.5 text-primary" />
+                                Shelter Options
+                            </span>
+                            <span class="font-medium text-foreground">
+                                Free / Paid ₱{{ Number(center.paid_rate || 250).toLocaleString() }}
+                            </span>
+                        </div>
                     </CardContent>
                 </div>
 
-                <div class="px-6 pb-5 pt-2 flex justify-end">
+                <div class="px-6 pb-5 pt-2 flex flex-wrap items-center justify-between gap-2">
                     <Button
                         variant="outline"
                         size="sm"
                         @click="viewingCenter = center"
                     >
                         <Building2 class="mr-1.5 h-3.5 w-3.5" />
-                        View Center Details
+                        Details
+                    </Button>
+
+                    <Button
+                        v-if="center.status === 'Open' && center.available_slots > 0"
+                        as-child
+                        size="sm"
+                    >
+                        <Link :href="`/guest/evacuation-requests?center_id=${center.id}`">
+                            <ClipboardList class="mr-1.5 h-3.5 w-3.5" />
+                            Request Shelter
+                        </Link>
                     </Button>
                 </div>
             </Card>
@@ -426,9 +450,22 @@ defineOptions({
                                 </strong>
                             </span>
 
-                            <Button as-child variant="link" size="sm" class="h-auto p-0">
-                                <Link href="/guest/map">Locate on Map</Link>
-                            </Button>
+                            <div class="flex items-center gap-3">
+                                <Button
+                                    v-if="viewingCenter.status === 'Open' && viewingCenter.available_slots > 0"
+                                    as-child
+                                    size="sm"
+                                >
+                                    <Link :href="`/guest/evacuation-requests?center_id=${viewingCenter.id}`">
+                                        <ClipboardList class="mr-1.5 h-3.5 w-3.5" />
+                                        Request Shelter
+                                    </Link>
+                                </Button>
+
+                                <Button as-child variant="link" size="sm" class="h-auto p-0">
+                                    <Link href="/guest/map">Locate on Map</Link>
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </template>

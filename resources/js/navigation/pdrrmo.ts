@@ -2,6 +2,7 @@ import type { NavItem } from '@/types';
 import {
     AlertTriangle,
     Building2,
+    ClipboardCheck,
     History,
     LayoutGrid,
     MapPin,
@@ -42,6 +43,11 @@ export const pdrrmoNavItems: NavItem[] = [
         title: 'Evacuation Centers',
         href: '/pdrrmo/evacuation-centers',
         icon: Building2,
+    },
+    {
+        title: 'Shelter Requests',
+        href: '/pdrrmo/evacuation-requests',
+        icon: ClipboardCheck,
     },
     {
         title: 'Municipalities',

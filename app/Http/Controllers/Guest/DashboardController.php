@@ -6,14 +6,24 @@ use App\Http\Controllers\Controller;
 use App\Models\Disaster;
 use App\Models\DisasterUpdate;
 use App\Models\EvacuationCenter;
+use App\Models\EvacuationRequest;
 use App\Models\Municipality;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $user = $request->user();
+        $myRequestsTotal = EvacuationRequest::where('user_id', $user->id)->count();
+        $myPendingRequests = EvacuationRequest::where('user_id', $user->id)
+            ->where('status', EvacuationRequest::STATUS_PENDING)
+            ->count();
+        $myApprovedRequests = EvacuationRequest::where('user_id', $user->id)
+            ->where('status', EvacuationRequest::STATUS_APPROVED)
+            ->count();
         $totalDisasters = Disaster::count();
         $activeDisasters = Disaster::whereIn('status', ['Active', 'Monitoring'])->count();
         $criticalDisasters = Disaster::whereIn('severity', ['Critical', 'High'])
@@ -90,6 +100,9 @@ class DashboardController extends Controller
                 'available_slots' => $availableSlots,
                 'total_updates' => $totalUpdates,
                 'total_municipalities' => $totalMunicipalities,
+                'my_requests_total' => $myRequestsTotal,
+                'my_pending_requests' => $myPendingRequests,
+                'my_approved_requests' => $myApprovedRequests,
             ],
             'recentDisasters' => $recentDisasters,
             'evacuationCenters' => $evacuationCenters,

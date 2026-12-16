@@ -29,6 +29,7 @@ type EvacuationCenterFormValues = {
     capacity: number | string;
     current_occupancy: number | string;
     status: string;
+    paid_rate?: number | string | null;
 };
 
 const MUNICIPALITY_COORDS: Record<string, [string, string]> = {
@@ -254,6 +255,24 @@ const handleImageChange = (event: Event) => {
                     placeholder="e.g. 0"
                 />
                 <InputError :message="errors.current_occupancy" />
+            </div>
+
+            <!-- Paid Priority Accommodation Rate -->
+            <div class="grid gap-2 md:col-span-2">
+                <Label for="paid_rate">
+                    Paid Priority Accommodation Rate (₱ / person)
+                    <span class="text-muted-foreground">(for optional Paid guest requests; Free public shelter is always ₱0)</span>
+                </Label>
+                <Input
+                    id="paid_rate"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    name="paid_rate"
+                    :default-value="evacuationCenter?.paid_rate ?? 250"
+                    placeholder="e.g. 250.00"
+                />
+                <InputError :message="errors.paid_rate" />
             </div>
 
             <!-- Latitude -->

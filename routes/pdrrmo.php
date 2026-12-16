@@ -6,6 +6,7 @@ use App\Http\Controllers\Pdrrmo\DisasterController;
 use App\Http\Controllers\Pdrrmo\DisasterTypeController;
 use App\Http\Controllers\Pdrrmo\DisasterUpdateController;
 use App\Http\Controllers\Pdrrmo\EvacuationCenterController;
+use App\Http\Controllers\Pdrrmo\EvacuationRequestController;
 use App\Http\Controllers\Pdrrmo\MunicipalityController;
 use Illuminate\Support\Facades\Route;
 
@@ -97,6 +98,32 @@ Route::middleware('role:PDRRMO')
         Route::resource('evacuation-centers', EvacuationCenterController::class)
             ->parameters(['evacuation-centers' => 'evacuationCenter'])
             ->except(['create', 'show', 'edit']);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Evacuation Shelter Requests
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get('evacuation-requests/data', [
+            EvacuationRequestController::class,
+            'getData',
+        ])->name('evacuation-requests.data');
+
+        Route::get('evacuation-requests', [
+            EvacuationRequestController::class,
+            'index',
+        ])->name('evacuation-requests.index');
+
+        Route::put('evacuation-requests/{evacuationRequest}', [
+            EvacuationRequestController::class,
+            'update',
+        ])->name('evacuation-requests.update');
+
+        Route::delete('evacuation-requests/{evacuationRequest}', [
+            EvacuationRequestController::class,
+            'destroy',
+        ])->name('evacuation-requests.destroy');
 
         /*
         |--------------------------------------------------------------------------

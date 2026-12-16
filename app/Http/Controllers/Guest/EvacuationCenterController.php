@@ -34,6 +34,7 @@ class EvacuationCenterController extends Controller
                 'current_occupancy' => (int) $center->current_occupancy,
                 'available_slots' => max((int) $center->capacity - (int) $center->current_occupancy, 0),
                 'status' => $center->status,
+                'paid_rate' => (float) ($center->paid_rate ?? 250.00),
             ])
             ->values()
             ->all();

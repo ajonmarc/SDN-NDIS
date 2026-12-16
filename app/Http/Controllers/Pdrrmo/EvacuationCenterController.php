@@ -80,6 +80,7 @@ class EvacuationCenterController extends Controller
                         'current_occupancy' => $center->current_occupancy,
                         'occupancy_display' => "{$center->current_occupancy} / {$center->capacity}",
                         'status' => $center->status,
+                        'paid_rate' => (float) ($center->paid_rate ?? 250.00),
                         'created_by_name' => $center->creator?->name ?? 'System',
                     ];
                 })
@@ -90,6 +91,7 @@ class EvacuationCenterController extends Controller
     {
         $data = $request->safe()->except(['image']);
         $data['created_by'] = $request->user()->id;
+        $data['paid_rate'] = $data['paid_rate'] ?? 250.00;
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->uploadImage($request->file('image'));
@@ -108,6 +110,9 @@ class EvacuationCenterController extends Controller
     public function update(UpdateEvacuationCenterRequest $request, EvacuationCenter $evacuationCenter): RedirectResponse
     {
         $data = $request->safe()->except(['image']);
+        if (! array_key_exists('paid_rate', $data) || $data['paid_rate'] === null) {
+            $data['paid_rate'] = $evacuationCenter->paid_rate ?? 250.00;
+        }
 
         if ($request->hasFile('image')) {
             $this->deleteImage($evacuationCenter->image);

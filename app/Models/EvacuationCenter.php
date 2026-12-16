@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EvacuationCenter extends Model
 {
@@ -18,6 +19,7 @@ class EvacuationCenter extends Model
         'capacity',
         'current_occupancy',
         'status',
+        'paid_rate',
     ];
 
     protected function casts(): array
@@ -27,6 +29,7 @@ class EvacuationCenter extends Model
             'longitude' => 'decimal:8',
             'capacity' => 'integer',
             'current_occupancy' => 'integer',
+            'paid_rate' => 'decimal:2',
         ];
     }
 
@@ -38,6 +41,11 @@ class EvacuationCenter extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function evacuationRequests(): HasMany
+    {
+        return $this->hasMany(EvacuationRequest::class, 'evacuation_center_id');
     }
 }
 

@@ -23,6 +23,7 @@ class StoreEvacuationCenterRequest extends FormRequest
             'capacity' => ['required', 'integer', 'min:1'],
             'current_occupancy' => ['required', 'integer', 'min:0'],
             'status' => ['required', 'string', 'max:50'],
+            'paid_rate' => ['nullable', 'numeric', 'min:0', 'max:999999.99'],
         ];
     }
 }
